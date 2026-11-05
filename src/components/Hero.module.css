@@ -250,12 +250,12 @@
   }
 }
 
-/* Nepali: Noto Devanagari's tall line box would push the name down the
-   frame, and at Anton's weight it reads thin; set it solid and tight. */
-:global(html:lang(ne)) .sudhan {
-  top: calc(var(--u) * 10);
-  font-weight: 800;
-  line-height: 1.05;
+/* Nepali: the giant SUDHAN stays Latin; the full Nepali name beside it is
+   longer than GURUNG, so it hangs from the right gutter instead. */
+:global(html:lang(ne)) .gurung {
+  left: auto;
+  right: var(--gutter);
+  line-height: 1.3;
 }
 
 :global(html:lang(ne)) .role {

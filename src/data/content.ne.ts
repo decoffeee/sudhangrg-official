@@ -33,6 +33,8 @@ export const nav = [
 export const hero = {
   first: "सुधन",
   last: "गुरुङ",
+  // The giant name stays in Latin (it is the brand mark); the full Nepali name sits beside it.
+  mark: { big: "SUDHAN", small: "सुधन गुरुङ" },
   roles: ["गृह", "मन्त्री", "नेपाल"],
   roleNote: ["/ प्रतिनिधिसभा", "सदस्य", "गोरखा"],
   imageAlt: "ढाका टोपी र खादा लगाएका सुधन गुरुङ गोरखाका बुढापाका र स्थानीयसँग उभिएका",

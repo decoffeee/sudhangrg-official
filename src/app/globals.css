@@ -34,8 +34,9 @@ html:lang(ne) {
 }
 
 /* The design's tight negative tracking (down to -0.09em) runs Devanagari's
-   headstrokes and vowel signs into each other; Nepali is set untracked. */
-html:lang(ne) body * {
+   headstrokes and vowel signs into each other; Nepali is set untracked.
+   Latin set marked lang="en" (the hero's SUDHAN) keeps its tracking. */
+html:lang(ne) body *:not(:lang(en)) {
   letter-spacing: normal !important;
 }
 

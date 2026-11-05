@@ -20,11 +20,11 @@ export default function Hero({ lang = "en" }: { lang?: Lang }) {
       <div className={s.shadeTop} aria-hidden="true" />
 
       <h1 className={s.name}>
-        <span className={s.sudhan} data-hero-name data-intro>
-          {hero.first}
+        <span className={s.sudhan} lang="en" data-hero-name data-intro>
+          {hero.mark.big}
         </span>
         <span className={s.gurung} data-hero-sub data-intro>
-          {hero.last}
+          {hero.mark.small}
         </span>
       </h1>
 

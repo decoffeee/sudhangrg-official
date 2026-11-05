@@ -26,6 +26,8 @@ export const nav = [
 export const hero = {
   first: "SUDHAN",
   last: "GURUNG",
+  /** The hero's name lock-up: the giant word and the small one beside it. */
+  mark: { big: "SUDHAN", small: "GURUNG" },
   roles: ["HOME", "MINISTER", "NEPAL"],
   roleNote: ["/ MEMBER OF", "PARLIAMENT", "GORKHA"],
   imageAlt: "Sudhan Gurung, wearing a Dhaka topi and khata, standing with elders and people of Gorkha",
