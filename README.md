@@ -17,6 +17,12 @@ Home page implemented from the Figma design (`q6WHeQGQPKZFgoNfWsOHKU`, node `242
 - Card rails are native horizontal scrollers with drag-to-scroll and a scroll-linked drift. The Gorkha district outline draws itself in; project markers pop in.
 - Honors `prefers-reduced-motion`; all content is visible without JavaScript.
 
+## Visit Gorkha (`/visit-gorkha`)
+
+A tourism page for the district in the same design system: hero with a cycling promise line, counting stats, an interactive SVG atlas of the district (`src/lib/geo.ts` projects lat/long onto the map units of `public/svg/nepal-map.svg`; markers filter by kind and open a card; routes are drawn as lines), a rail of popular spots, a mosaic of hidden gems, stacked full-screen experience panels, routes with self-drawing elevation profiles, a click-to-play video gallery (youtube-nocookie), communities and a month grid of seasons, an origin-based "getting there" strip and a plan section with photo credits. Content lives in `src/data/visit/`, one file per dataset (places, routes, experiences, videos, people, journeys, credits) plus `copy.ts` for the words on the page and `photos.ts` for the photo registry; photos are Wikimedia Commons works under CC licences in `public/images/visit/`.
+
+Shared scroll motion (reveals, parallax, brushes, rails) lives in `src/components/motion/common.ts`, and `useMotion.ts` is the mount every page uses (fonts first, then the scroll set, then the entrance; reduced motion shows everything at rest). `PageMotion.tsx` and `visit/VisitMotion.tsx` add each page's own pieces.
+
 ## Develop
 
 ```bash

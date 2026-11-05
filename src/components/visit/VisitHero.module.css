@@ -1,0 +1,271 @@
+.hero {
+  position: relative;
+  height: calc(var(--u) * 1000);
+  min-height: 100svh;
+  background: var(--navy);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The photograph is the subject: no veil over it, only a foot of shade. */
+.back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: 50% 40%;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.shadeTop {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * 200);
+  background: linear-gradient(180deg, rgba(5, 9, 20, 0.5) 0%, rgba(5, 9, 20, 0) 100%);
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 46%;
+  background: linear-gradient(180deg, rgba(5, 9, 20, 0) 0%, rgba(5, 9, 20, 0.42) 55%, rgba(5, 9, 20, 0.78) 100%);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- aside */
+.aside {
+  position: absolute;
+  z-index: 6;
+  right: var(--gutter);
+  top: calc(var(--u) * 128);
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  font-family: var(--font-nav);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.aside > span:first-child {
+  color: #fff;
+}
+
+/* ------------------------------------------------------------ lockup */
+.lockup {
+  position: absolute;
+  z-index: 6;
+  left: var(--gutter);
+  bottom: calc(var(--u) * 104);
+  max-width: calc(100% - var(--gutter) * 2);
+}
+
+.name {
+  display: grid;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.small {
+  display: block;
+  margin-bottom: calc(var(--u) * 10);
+  font-family: var(--font-nav);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.big {
+  display: block;
+  font-family: var(--font-display);
+  font-size: max(96px, calc(var(--u) * 224));
+  line-height: 0.86;
+  letter-spacing: calc(var(--u) * -6);
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* ------------------------------------------------------------ promise */
+.promise {
+  margin-top: calc(var(--u) * 30);
+  width: calc(var(--u) * 1100);
+  max-width: 100%;
+  font-family: var(--font-heading);
+  line-height: 1;
+  letter-spacing: -0.09em;
+  text-transform: uppercase;
+}
+
+.stem,
+.cycle {
+  overflow: hidden;
+}
+
+.stem > span {
+  display: block;
+}
+
+.stem {
+  font-size: max(14px, calc(var(--u) * 17));
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cycle {
+  position: relative;
+  height: calc(var(--u) * 52);
+  margin-top: calc(var(--u) * 10);
+  font-size: max(26px, calc(var(--u) * 44));
+  color: var(--red);
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.line[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+/* ------------------------------------------------------------- scroll */
+.scroll {
+  position: absolute;
+  z-index: 8;
+  right: var(--gutter);
+  bottom: calc(var(--u) * 110);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-nav);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.scroll:hover {
+  opacity: 1;
+}
+
+.scrollLine {
+  position: relative;
+  width: 56px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.scrollLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform-origin: 0 50%;
+  animation: scrollLine 2.2s var(--ease-out) infinite;
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.credit {
+  position: absolute;
+  z-index: 8;
+  right: var(--gutter);
+  bottom: 18px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.45;
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    height: 100svh;
+    min-height: 640px;
+  }
+
+  .shadeTop {
+    height: 160px;
+  }
+
+  .shade {
+    height: 58%;
+  }
+
+  .aside {
+    top: 76px;
+    font-size: 10px;
+    gap: 2px;
+  }
+
+  .lockup {
+    right: var(--gutter);
+    bottom: 96px;
+    max-width: none;
+  }
+
+  .small {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .big {
+    font-size: clamp(64px, 22vw, 120px);
+    letter-spacing: -0.03em;
+  }
+
+  .promise {
+    width: auto;
+    margin-top: 16px;
+  }
+
+  .stem {
+    font-size: 12px;
+  }
+
+  .cycle {
+    height: 2.1em;
+    margin-top: 6px;
+    font-size: clamp(22px, 7.4vw, 36px);
+  }
+
+  .line {
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .scroll {
+    right: auto;
+    left: var(--gutter);
+    bottom: 34px;
+  }
+
+  /* Listed with the other credits in the Plan section. */
+  .credit {
+    display: none;
+  }
+}

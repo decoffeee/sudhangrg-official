@@ -1,71 +1,67 @@
+/* Flow layout that reproduces the Figma geometry at 1728px (eyebrow at
+   64/239, heading at 464/239, rail at 382) but lets the heading wrap and push
+   the rail down on narrower screens instead of running into it. */
 .news {
   position: relative;
-  height: calc(var(--u) * 1527);
+  display: grid;
+  grid-template-columns: calc(var(--u) * 400) minmax(0, 1fr);
+  padding: calc(var(--u) * 239) 0 calc(var(--u) * 280) calc(var(--u) * 64);
   background: var(--bg);
   overflow: hidden;
 }
 
 .eyebrow,
 .heading {
-  position: absolute;
   font-family: var(--font-heading);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .eyebrow {
-  left: calc(var(--u) * 64);
-  top: calc(var(--u) * 239);
+  grid-column: 1;
   font-size: max(14px, calc(var(--u) * 16));
-  letter-spacing: calc(var(--u) * -1.44);
+  letter-spacing: -0.09em;
   color: var(--red-deep);
 }
 
 .heading {
-  left: calc(var(--u) * 464);
-  top: calc(var(--u) * 239);
-  width: calc(var(--u) * 667);
+  grid-column: 2;
+  max-width: max(560px, calc(var(--u) * 667));
+  margin-right: var(--gutter);
   font-size: max(26px, calc(var(--u) * 32));
-  letter-spacing: calc(var(--u) * -2.88);
+  letter-spacing: -0.09em;
   color: #000;
 }
 
 .track {
-  top: calc(var(--u) * 382);
+  grid-column: 1 / -1;
+  margin-top: calc(var(--u) * 79);
+  margin-left: calc(var(--u) * -64);
 }
 
 @media (max-width: 1023px) {
   .news {
-    height: auto;
+    display: block;
     padding: 96px 0 96px;
   }
 
   .eyebrow,
-  .heading,
-  .track {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-  }
-
-  .eyebrow,
   .heading {
+    max-width: none;
+    margin-right: 0;
     padding: 0 var(--gutter);
   }
 
   .eyebrow {
     font-size: 12px;
-    letter-spacing: -0.09em;
   }
 
   .heading {
     margin-top: 22px;
     font-size: clamp(24px, 7vw, 32px);
-    letter-spacing: -0.09em;
   }
 
   .track {
-    margin-top: 48px;
+    margin: 48px 0 0;
   }
 }

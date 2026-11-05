@@ -8,6 +8,7 @@ import { manifesto, projectKinds, projectStatuses, type ManifestoProject } from 
 import type { GorkhaScene } from "./gorkha/scene";
 import { snapPoints } from "./motion/snap";
 import { loaderState } from "./motion/loader-state";
+import { reducedMotion } from "./motion/common";
 import s from "./GorkhaMap.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,7 +41,7 @@ export default function GorkhaMap() {
     if (!stageEl || !hostEl || !cardEl) return;
 
     let dead = false;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = reducedMotion();
     const desktop = window.matchMedia(DESKTOP);
     const proxy = { p: reduced ? 1 : 0 };
     let inView = false;
@@ -87,10 +88,8 @@ export default function GorkhaMap() {
     let timer = 0;
     const near = new IntersectionObserver(([e]) => e.isIntersecting && build(), { rootMargin: "150% 0px" });
     near.observe(stageEl);
-    const afterIntro = loaderState.onDone(() => {
-      timer = window.setTimeout(build, 2600);
-    });
-
+    // Declared before `afterIntro`, which calls it synchronously when there is
+    // no loader on the page or motion is reduced.
     const build = () => {
       if (started || dead) return;
       started = true;
@@ -123,6 +122,10 @@ export default function GorkhaMap() {
           if (!dead) setState("failed");
         });
     };
+
+    const afterIntro = loaderState.onDone(() => {
+      timer = window.setTimeout(build, 2600);
+    });
 
     return () => {
       dead = true;

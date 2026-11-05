@@ -1,0 +1,173 @@
+.get {
+  position: relative;
+  padding: calc(var(--u) * 200) 0 calc(var(--u) * 160);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.origins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: calc(var(--u) * 72) var(--gutter) 0;
+}
+
+.origin {
+  padding: 14px 18px;
+  border: 1px solid rgba(23, 22, 22, 0.22);
+  text-align: left;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.origin:hover {
+  border-color: var(--ink);
+}
+
+.origin[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.originFrom {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: max(13px, calc(var(--u) * 15));
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.originTo {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.legs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: calc(var(--u) * 48) var(--gutter) 0;
+  counter-reset: leg;
+  animation: legsIn 0.6s var(--ease-out);
+}
+
+@keyframes legsIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.leg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--u) * 28) calc(var(--u) * 24) calc(var(--u) * 28) 0;
+  border-top: 2px solid var(--ink);
+}
+
+.leg::before {
+  counter-increment: leg;
+  content: counter(leg, decimal-leading-zero);
+  position: absolute;
+  right: calc(var(--u) * 24);
+  top: calc(var(--u) * 28);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  opacity: 0.4;
+}
+
+.icon {
+  color: var(--red-deep);
+}
+
+.legTime {
+  margin-top: calc(var(--u) * 22);
+  font-family: var(--font-heading);
+  font-size: max(22px, calc(var(--u) * 30));
+  line-height: 1;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+}
+
+.legLabel {
+  margin-top: 0.6em;
+  font-size: max(14px, calc(var(--u) * 16));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.legNote {
+  margin-top: 0.6em;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0.6;
+}
+
+.tip {
+  max-width: 70ch;
+  margin: calc(var(--u) * 36) var(--gutter) 0;
+  font-size: max(14px, calc(var(--u) * 15));
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0.65;
+}
+
+@media (max-width: 1023px) {
+  .get {
+    padding: 96px 0 80px;
+  }
+
+  .origins {
+    margin-top: 32px;
+  }
+
+  .legs {
+    grid-auto-flow: row;
+    margin-top: 28px;
+  }
+
+  .leg {
+    display: grid;
+    grid-template-columns: 40px 90px minmax(0, 1fr);
+    gap: 4px 14px;
+    align-items: start;
+    padding: 16px 0;
+    border-top-width: 1px;
+  }
+
+  .leg::before {
+    display: none;
+  }
+
+  .icon {
+    grid-row: 1 / span 2;
+  }
+
+  .legTime {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .legLabel {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .legNote {
+    grid-column: 3;
+    margin: 0;
+  }
+
+  .tip {
+    margin-top: 24px;
+  }
+}

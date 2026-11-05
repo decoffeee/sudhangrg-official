@@ -177,6 +177,10 @@
   .menuOpen li:nth-child(2) a { transition-delay: 0.14s; }
   .menuOpen li:nth-child(3) a { transition-delay: 0.2s; }
   .menuOpen li:nth-child(4) a { transition-delay: 0.26s; }
+  .menuOpen li:nth-child(5) a { transition-delay: 0.32s; }
+  .menuOpen li:nth-child(6) a { transition-delay: 0.38s; }
+  .menuOpen li:nth-child(7) a { transition-delay: 0.44s; }
+  .menuOpen li:nth-child(8) a { transition-delay: 0.5s; }
 
   .menuOpen li a {
     transform: none;

@@ -5,11 +5,14 @@
   isolation: isolate;
 }
 
-/* The rail gets the top of the section, with room above and below so it can
-   be snapped to the middle of the screen. */
+/* The rail gets the top of the section. Flow layout with the Figma geometry
+   at 1728px (eyebrow at 65/260, heading at 464/260, rail at 470); on narrower
+   screens the heading wraps and pushes the rail down instead of overlapping it. */
 .intro {
   position: relative;
-  height: calc(var(--u) * 1420);
+  display: grid;
+  grid-template-columns: calc(var(--u) * 399) minmax(0, 1fr);
+  padding: calc(var(--u) * 260) 0 calc(var(--u) * 166) calc(var(--u) * 65);
   overflow: hidden;
 }
 
@@ -35,40 +38,38 @@
 
 .eyebrow,
 .heading {
-  position: absolute;
+  position: relative;
   z-index: 2;
+  font-family: var(--font-heading);
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .eyebrow {
-  left: calc(var(--u) * 65);
-  top: calc(var(--u) * 260);
-  font-family: var(--font-heading);
+  grid-column: 1;
   font-size: max(14px, calc(var(--u) * 16));
-  line-height: 1;
-  letter-spacing: calc(var(--u) * -1.44);
+  letter-spacing: -0.09em;
   color: var(--red-deep);
-  text-transform: uppercase;
 }
 
 .heading {
-  left: calc(var(--u) * 464);
-  top: calc(var(--u) * 260);
-  width: calc(var(--u) * 533);
-  font-family: var(--font-heading);
+  grid-column: 2;
+  max-width: max(470px, calc(var(--u) * 533));
+  margin-right: var(--gutter);
   font-size: max(26px, calc(var(--u) * 32));
-  line-height: 1;
-  letter-spacing: calc(var(--u) * -2.88);
-  text-transform: uppercase;
+  letter-spacing: -0.09em;
 }
 
 .track {
   z-index: 2;
-  top: calc(var(--u) * 470);
+  grid-column: 1 / -1;
+  margin-top: calc(var(--u) * 114);
+  margin-left: calc(var(--u) * -65);
 }
 
 @media (max-width: 1023px) {
   .intro {
-    height: auto;
+    display: block;
     padding: 120px 0 40px;
   }
 
@@ -79,31 +80,22 @@
   }
 
   .eyebrow,
-  .heading,
-  .track {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-  }
-
-  .eyebrow,
   .heading {
+    max-width: none;
+    margin-right: 0;
     padding: 0 var(--gutter);
   }
 
   .eyebrow {
     font-size: 12px;
-    letter-spacing: -0.09em;
   }
 
   .heading {
     margin-top: 22px;
     font-size: clamp(24px, 7vw, 32px);
-    letter-spacing: -0.09em;
   }
 
   .track {
-    margin-top: 48px;
+    margin: 48px 0 0;
   }
 }

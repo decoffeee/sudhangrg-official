@@ -20,6 +20,7 @@ export const nav = [
   { label: "About", href: "#about" },
   { label: "Journey", href: "#journey" },
   { label: "Ministry", href: "#ministry" },
+  { label: "Visit Gorkha", href: "/visit-gorkha" },
 ];
 
 export const hero = {
@@ -30,7 +31,7 @@ export const hero = {
   imageAlt: "Sudhan Gurung, wearing a Dhaka topi and khata, standing with elders and people of Gorkha",
   // Bump `v` after re-baking (scripts/bake-shadows.js): the image optimizer and
   // browsers cache by URL, not by file contents.
-  front: "/images/hero-front.webp?v=5",
+  front: "/images/hero-front.webp",
 };
 
 export const martyrs = {

@@ -1,0 +1,146 @@
+.videos {
+  position: relative;
+  padding: calc(var(--u) * 200) 0 calc(var(--u) * 180);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 40) calc(var(--u) * 20);
+  margin: calc(var(--u) * 96) var(--gutter) 0;
+}
+
+.feature {
+  grid-column: 1 / -1;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0b1227;
+  overflow: hidden;
+}
+
+.feature .frame {
+  aspect-ratio: 21 / 9;
+}
+
+.poster,
+.iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.poster {
+  display: block;
+}
+
+.thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.poster:hover .thumb {
+  transform: scale(1.04);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 9, 20, 0.05) 50%, rgba(5, 9, 20, 0.5) 100%);
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 24px;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.feature .play {
+  width: 92px;
+  height: 92px;
+  font-size: 34px;
+}
+
+.poster:hover .play {
+  transform: scale(1.1);
+}
+
+.topic {
+  margin-top: calc(var(--u) * 18);
+  font-family: var(--font-heading);
+  font-size: max(11px, calc(var(--u) * 12));
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+
+.title {
+  margin-top: 0.4em;
+  font-size: max(15px, calc(var(--u) * 17));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.feature .title {
+  max-width: 30ch;
+  font-family: var(--font-heading);
+  font-size: max(20px, calc(var(--u) * 26));
+  letter-spacing: -0.07em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.channel {
+  margin-top: 0.4em;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.55;
+}
+
+@media (max-width: 1023px) {
+  .videos {
+    padding: 96px 0 88px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 12px;
+    margin-top: 40px;
+  }
+
+  .feature .frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .feature .title {
+    font-size: 20px;
+  }
+
+  .play {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+}

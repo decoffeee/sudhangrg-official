@@ -1,7 +1,15 @@
 import { footer, hero } from "@/data/content";
 import s from "./Footer.module.css";
 
-export default function Footer() {
+type Props = {
+  /** Prefix for in-page links, so the footer works from other routes ("/" → "/#about"). */
+  base?: string;
+  /** Where "Back to top" goes on this page. */
+  top?: string;
+};
+
+export default function Footer({ base = "", top = "#home" }: Props) {
+  const href = (h: string) => (h.startsWith("#") ? base + h : h);
   return (
     <footer className={s.footer}>
       <div className={s.top}>
@@ -14,7 +22,7 @@ export default function Footer() {
           <ul>
             {footer.links.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a href={href(l.href)}>{l.label}</a>
               </li>
             ))}
           </ul>
@@ -52,7 +60,7 @@ export default function Footer() {
               {footer.constituency[1]}
             </p>
             <p>
-              <a href="#contact">Write to the office →</a>
+              <a href={href("#contact")}>Write to the office →</a>
             </p>
           </div>
           <div data-reveal="fade" data-reveal-delay="0.2">
@@ -81,7 +89,7 @@ export default function Footer() {
 
       <div className={s.bottom}>
         <p>{footer.copyright}</p>
-        <a href="#home">Back to top ↑</a>
+        <a href={top}>Back to top ↑</a>
       </div>
     </footer>
   );

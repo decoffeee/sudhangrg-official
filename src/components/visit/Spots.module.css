@@ -1,0 +1,52 @@
+.spots {
+  position: relative;
+  padding: calc(var(--u) * 220) 0 calc(var(--u) * 200);
+  background: linear-gradient(193deg, #0a0f1a 1.78%, #1e0d24 103.35%);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.map {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * -500);
+  z-index: 0;
+  width: 100%;
+  height: calc(var(--u) * 2529);
+  opacity: 0.9;
+  mask-image: linear-gradient(180deg, transparent 12%, #000 30%, #000 48%, transparent 66%);
+}
+
+.mapImg {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.head,
+.track {
+  position: relative;
+  z-index: 2;
+}
+
+.track {
+  margin-top: calc(var(--u) * 96);
+}
+
+@media (max-width: 1023px) {
+  .spots {
+    padding: 104px 0 88px;
+  }
+
+  .map {
+    --u: calc(210vw / 1728);
+    left: -8vw;
+    top: -30vw;
+    width: calc(var(--u) * 1728);
+  }
+
+  .track {
+    margin-top: 44px;
+  }
+}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Brush from "./Brush";
 import ParallaxPair from "./ParallaxPair";
 import { about } from "@/data/content";
@@ -5,7 +6,13 @@ import s from "./About.module.css";
 
 export default function About() {
   return (
-    <section id="about" className={s.about} aria-labelledby="about-heading">
+    <section id="about" className={s.about} aria-labelledby="about-heading" data-parallax-root>
+      {/* The range sits far behind both halves: light, and lagging the page. */}
+      <div className={s.back} aria-hidden="true">
+        <div className={s.backInner} data-parallax="7" data-parallax-scale="1.05">
+          <Image src="/images/himalaya.webp" alt="" fill sizes="(max-width: 1023px) 260vw, 120vw" className={s.backImg} />
+        </div>
+      </div>
       <h2 id="about-heading" className={`${s.label} ${s.label1}`} data-reveal="lines">
         {about.personLabel[0]}
         <br />

@@ -1,0 +1,301 @@
+.routes {
+  position: relative;
+  padding: calc(var(--u) * 200) 0 calc(var(--u) * 200);
+  background: linear-gradient(180deg, #0a0f1a 0%, #111b31 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin: calc(var(--u) * 80) var(--gutter) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: 1 0 auto;
+  min-width: 180px;
+  padding: calc(var(--u) * 20) calc(var(--u) * 22);
+  border-top: 3px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  transition:
+    border-color 0.4s,
+    background 0.4s;
+}
+
+.tab:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--c);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tabName {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: max(13px, calc(var(--u) * 15));
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.tabMeta {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.5;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: calc(var(--u) * 64);
+  margin: calc(var(--u) * 64) var(--gutter) 0;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: max(30px, calc(var(--u) * 48));
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  margin-top: 0.6em;
+  font-family: var(--font-heading);
+  font-size: max(14px, calc(var(--u) * 16));
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.summary {
+  max-width: 62ch;
+  margin-top: calc(var(--u) * 20);
+  font-size: max(15px, calc(var(--u) * 17));
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: 0.75;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin: calc(var(--u) * 40) 0 0;
+  padding-top: calc(var(--u) * 24);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.facts dt {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.facts dd {
+  margin: 6px 0 0;
+  font-size: max(14px, calc(var(--u) * 16));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ----------------------------------------------------------- profile */
+.profile {
+  width: 100%;
+  height: auto;
+  margin-top: calc(var(--u) * 40);
+  overflow: visible;
+}
+
+.grid {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+}
+
+.tick,
+.day {
+  fill: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: -0.03em;
+}
+
+.area {
+  opacity: 0.18;
+}
+
+.line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+.stopLabel {
+  fill: #fff;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------ stages */
+.stages {
+  margin-top: calc(var(--u) * 28);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 76px;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stageDay {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.stageName {
+  font-size: max(14px, calc(var(--u) * 16));
+  font-weight: 600;
+}
+
+.stageAlt {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  text-align: right;
+  letter-spacing: -0.03em;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.stageNote {
+  grid-column: 2 / -1;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: 0.55;
+}
+
+/* --------------------------------------------------------------- map */
+.mapWrap {
+  position: sticky;
+  top: calc(var(--u) * 90);
+  align-self: start;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  max-height: 84vh;
+  overflow: visible;
+}
+
+.mapFill {
+  fill: rgba(255, 255, 255, 0.05);
+}
+
+.map path[data-outline] {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 2;
+}
+
+.mapLine {
+  stroke-dasharray: 1;
+}
+
+.mapLabel {
+  fill: #fff;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: #0a0f1a;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1023px) {
+  .routes {
+    padding: 96px 0 88px;
+  }
+
+  .tabs {
+    margin: 36px 0 0;
+    padding: 0 var(--gutter);
+  }
+
+  .tab {
+    min-width: 150px;
+    padding: 14px 14px;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-top: 32px;
+  }
+
+  .name {
+    font-size: 30px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .profile {
+    margin-top: 24px;
+  }
+
+  .tick,
+  .day,
+  .stopLabel {
+    font-size: 18px;
+  }
+
+  .stage {
+    grid-template-columns: 54px minmax(0, 1fr) 64px;
+  }
+
+  .mapWrap {
+    position: static;
+    order: -1;
+  }
+
+  .map {
+    max-height: none;
+  }
+
+  .mapLabel {
+    font-size: 26px;
+  }
+}

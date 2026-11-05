@@ -1,0 +1,65 @@
+.terrain {
+  pointer-events: none;
+}
+
+.river {
+  fill: none;
+  stroke: #5aa0dc;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.riverName {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  fill: #2f6fa8;
+}
+
+.peakBody {
+  fill: #3a3f4b;
+}
+
+.peakSnow {
+  fill: #fff;
+}
+
+.peakName {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  fill: var(--ink);
+  opacity: 0.8;
+}
+
+.peakAlt {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+
+/* On the dark routes map. */
+.dark .river {
+  stroke: rgba(140, 190, 240, 0.7);
+  stroke-width: 2.5;
+}
+
+.dark .riverName {
+  fill: rgba(170, 205, 240, 0.9);
+}
+
+.dark .peakBody {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.dark .peakName {
+  fill: #fff;
+}

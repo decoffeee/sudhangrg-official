@@ -2,6 +2,37 @@
   position: relative;
   height: calc(var(--u) * 1116);
   background: var(--bg);
+  overflow: hidden;
+  isolation: isolate; /* keeps the title's blend inside this section */
+}
+
+/* --------------------------------------------------------------- back */
+.back {
+  position: absolute;
+  left: 50%;
+  /* Centred on the text block (title top to date bottom), not the section. */
+  top: calc(var(--u) * 528);
+  width: calc(var(--u) * 860);
+  aspect-ratio: 1334 / 1179;
+  /* The faces fill the lower ~80% of the PNG, so the anchor sits at 62%. */
+  translate: -50% -62%;
+  pointer-events: none;
+}
+
+.backInner {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.backImg {
+  object-fit: contain; /* tone is baked in (scripts/bake-backdrops.js) */
+}
+
+.title,
+.date {
+  z-index: 1;
 }
 
 .title {
@@ -16,6 +47,9 @@
   color: var(--red);
   text-align: center;
   text-transform: uppercase;
+  /* Multiply: the red stays red on the light ground, and the faces read
+     through the letters instead of being covered by them. */
+  mix-blend-mode: multiply;
 }
 
 .date {
@@ -38,15 +72,23 @@
     padding: 120px var(--gutter) 110px;
   }
 
+  .back {
+    top: 50%;
+    width: 92vw;
+  }
+
   .title {
-    position: static;
+    position: relative;
+    left: auto;
+    top: auto;
     width: auto;
     font-size: clamp(30px, 8vw, 56px);
     letter-spacing: -0.09em;
   }
 
   .date {
-    position: static;
+    position: relative;
+    top: auto;
     margin-top: 40px;
     font-size: 18px;
     letter-spacing: -0.09em;

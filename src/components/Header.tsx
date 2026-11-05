@@ -8,10 +8,35 @@ import s from "./Header.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Header() {
+type Item = { label: string; href: string };
+
+type Props = {
+  /** Nav items; in-page (`#…`) ones get section tracking. */
+  items?: Item[];
+  /** Where the brand links to. */
+  home?: string;
+  /** The red part of the brand. */
+  accent?: string;
+  /** The faint word in the centre of the bar. */
+  center?: string;
+  /** Two lines under the mobile menu. */
+  foot?: [string, string];
+  /** Plays the home page's entrance (elements start hidden). */
+  intro?: boolean;
+};
+
+export default function Header({
+  items = nav,
+  home = "#home",
+  accent = "Official Portfolio",
+  center = "Portfolio",
+  foot = ["Home Minister · Nepal", "Member of Parliament · Gorkha"],
+  intro = true,
+}: Props) {
   const ref = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
+  const [active, setActive] = useState(items[0]?.href ?? "");
+  const introAttrs = intro ? { "data-hero-intro": "", "data-intro": "" } : {};
 
   // Compact dark bar once past the hero; hide on scroll down, reveal on scroll up.
   useEffect(() => {
@@ -26,19 +51,21 @@ export default function Header() {
         el.classList.toggle(s.hidden, y > 480 && self.direction === 1 && !open);
       },
     });
-    const sections = nav.map((item) =>
-      ScrollTrigger.create({
-        trigger: item.href,
-        start: "top 50%",
-        end: "bottom 50%",
-        onToggle: (self) => self.isActive && setActive(item.href),
-      }),
-    );
+    const sections = items
+      .filter((item) => item.href.startsWith("#") && document.querySelector(item.href))
+      .map((item) =>
+        ScrollTrigger.create({
+          trigger: item.href,
+          start: "top 50%",
+          end: "bottom 50%",
+          onToggle: (self) => self.isActive && setActive(item.href),
+        }),
+      );
     return () => {
       st.kill();
       sections.forEach((t) => t.kill());
     };
-  }, [open]);
+  }, [open, items]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
@@ -46,7 +73,7 @@ export default function Header() {
     else window.__lenis?.start();
   }, [open]);
 
-  const links = nav.map((item) => (
+  const links = items.map((item) => (
     <li key={item.href}>
       <a href={item.href} aria-current={active === item.href ? "true" : undefined} onClick={() => setOpen(false)}>
         {item.label}
@@ -57,20 +84,20 @@ export default function Header() {
   return (
     <header ref={ref} className={`${s.header} ${open ? s.open : ""}`}>
       <div className={s.inner}>
-        <a href="#home" className={s.brand} data-hero-intro data-intro aria-label="Sudhan Gurung — official portfolio, back to top">
+        <a href={home} className={s.brand} {...introAttrs} aria-label={`Sudhan Gurung — ${accent}`}>
           <span>Sudhan Gurung</span>
           <span className={s.slash} aria-hidden="true">
             /
           </span>
-          <span className={s.accent}>Official Portfolio</span>
+          <span className={s.accent}>{accent}</span>
         </a>
-        <span className={s.center} aria-hidden="true" data-hero-intro data-intro>
-          Portfolio
+        <span className={s.center} aria-hidden="true" {...introAttrs}>
+          {center}
         </span>
         <nav className={s.nav} aria-label="Primary">
           <ul>
-            {nav.map((item) => (
-              <li key={item.href} data-hero-intro data-intro>
+            {items.map((item) => (
+              <li key={item.href} {...introAttrs}>
                 <a href={item.href} aria-current={active === item.href ? "true" : undefined}>
                   {item.label}
                 </a>
@@ -84,8 +111,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          data-hero-intro
-          data-intro
+          {...introAttrs}
         >
           <span aria-hidden="true" />
           <span aria-hidden="true" />
@@ -97,9 +123,9 @@ export default function Header() {
           <ul>{links}</ul>
         </nav>
         <p className={s.menuFoot}>
-          Home Minister · Nepal
+          {foot[0]}
           <br />
-          Member of Parliament · Gorkha
+          {foot[1]}
         </p>
       </div>
     </header>

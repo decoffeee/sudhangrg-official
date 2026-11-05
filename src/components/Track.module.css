@@ -1,7 +1,5 @@
 .track {
-  position: absolute;
-  left: 0;
-  right: 0;
+  position: relative;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -34,10 +32,6 @@
 }
 
 @media (max-width: 1023px) {
-  .track {
-    position: relative;
-  }
-
   .inner {
     gap: 14px;
     padding: 0 calc(var(--gutter) + 12vw) 16px var(--gutter);

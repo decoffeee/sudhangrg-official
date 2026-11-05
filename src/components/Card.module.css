@@ -1,7 +1,10 @@
 .card {
   position: relative;
-  flex: 0 0 calc(var(--u) * 385);
-  width: calc(var(--u) * 385);
+  /* Never narrower than 300px: at laptop widths the design unit alone would
+     shrink the cards to ~230px. */
+  --card: max(300px, calc(var(--u) * 385));
+  flex: 0 0 var(--card);
+  width: var(--card);
 }
 
 .offset {
@@ -9,18 +12,18 @@
 }
 
 .title {
-  min-height: calc(var(--u) * 32);
+  min-height: 2em;
   font-family: var(--font-heading);
   font-size: max(14px, calc(var(--u) * 16));
   line-height: 1;
-  letter-spacing: calc(var(--u) * -1.44);
+  letter-spacing: -0.09em;
   text-transform: uppercase;
 }
 
 .media {
   position: relative;
   display: block;
-  height: calc(var(--u) * 536);
+  aspect-ratio: 385 / 536;
   margin-top: calc(var(--u) * 28);
   overflow: hidden;
   background: #1b2233;
@@ -41,7 +44,7 @@
   font-family: var(--font-heading);
   font-size: max(14px, calc(var(--u) * 16));
   line-height: 1;
-  letter-spacing: calc(var(--u) * -1.44);
+  letter-spacing: -0.09em;
   text-transform: uppercase;
 }
 
@@ -80,7 +83,7 @@
 }
 
 .quote p {
-  width: calc(var(--u) * 312);
+  width: 81%;
   font-family: var(--font-quote);
   font-weight: 600;
   font-size: max(20px, calc(var(--u) * 28));
@@ -117,8 +120,7 @@
 
 @media (max-width: 1023px) {
   .card {
-    flex-basis: min(72vw, 340px);
-    width: min(72vw, 340px);
+    --card: min(72vw, 340px);
   }
 
   .offset {
@@ -126,21 +128,17 @@
   }
 
   .title {
-    height: 24px;
+    min-height: 24px;
     font-size: 12px;
-    letter-spacing: -0.09em;
   }
 
   .media {
-    height: auto;
-    aspect-ratio: 385 / 536;
     margin-top: 16px;
   }
 
   .date {
     margin-top: 16px;
     font-size: 12px;
-    letter-spacing: -0.09em;
   }
 
   .desc {

@@ -1,0 +1,464 @@
+.atlas {
+  position: relative;
+  padding: calc(var(--u) * 200) 0 calc(var(--u) * 180);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: calc(var(--u) * 48);
+  align-items: start;
+  margin: calc(var(--u) * 80) var(--gutter) 0;
+}
+
+.mapCol {
+  position: relative;
+}
+
+/* --------------------------------------------------------------- map */
+/* Width-driven so the percent-placed markers always match the outline. */
+.map {
+  position: relative;
+  width: min(100%, calc(86vh * 900 / 1040));
+  aspect-ratio: 900 / 1040;
+  margin: 0 auto;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fill {
+  fill: rgba(230, 68, 70, 0.12);
+  filter: drop-shadow(0 18px 30px rgba(23, 22, 22, 0.14));
+}
+
+.outline {
+  stroke-dasharray: 1;
+}
+
+.markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.markerWrap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0.16;
+  transition: opacity 0.35s;
+}
+
+.markerWrap[data-on] {
+  opacity: 1;
+}
+
+/* While a place is under the pointer the others step back. */
+.markers[data-hovering] .markerWrap[data-on]:not([data-hover]):not([data-active]) {
+  opacity: 0.45;
+}
+
+.markerWrap[data-active] {
+  z-index: 2;
+}
+
+.markerWrap[data-hover] {
+  z-index: 3;
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  translate: -7px -7px;
+  pointer-events: auto;
+}
+
+.markerWrap[data-pin] .marker {
+  translate: -12px -32px;
+  align-items: flex-start;
+}
+
+.markerWrap:not([data-on]) .marker {
+  pointer-events: none;
+}
+
+/* A pin for the well-known places… */
+.pin {
+  display: block;
+  width: 24px;
+  height: 32px;
+  flex: none;
+  fill: var(--k);
+  filter: drop-shadow(0 3px 5px rgba(5, 9, 20, 0.35));
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.45s var(--ease-out),
+    filter 0.3s;
+}
+
+.pin circle {
+  fill: #fff;
+}
+
+/* …a dot for the hidden ones. */
+.dot {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  background: var(--k);
+  box-shadow: 0 2px 6px rgba(5, 9, 20, 0.35);
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s;
+}
+
+.markerWrap[data-hover] .pin,
+.markerWrap[data-active] .pin,
+.marker:focus-visible .pin {
+  transform: scale(1.25);
+  filter: drop-shadow(0 6px 10px rgba(5, 9, 20, 0.4));
+}
+
+.markerWrap[data-hover] .dot,
+.markerWrap[data-active] .dot,
+.marker:focus-visible .dot {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--k) 25%, transparent);
+}
+
+.marker[data-kind="heritage"], .listDot[data-kind="heritage"] { --k: #c93032; }
+.marker[data-kind="temple"], .listDot[data-kind="temple"] { --k: #e8862b; }
+.marker[data-kind="mountain"], .listDot[data-kind="mountain"] { --k: #2b4a7a; }
+.marker[data-kind="village"], .listDot[data-kind="village"] { --k: #3d8a5a; }
+.marker[data-kind="valley"], .listDot[data-kind="valley"] { --k: #6c3fa0; }
+.marker[data-kind="viewpoint"], .listDot[data-kind="viewpoint"] { --k: #2375d2; }
+.marker[data-kind="lake"], .listDot[data-kind="lake"] { --k: #1aa3b6; }
+.marker[data-kind="pass"], .listDot[data-kind="pass"] { --k: #556070; }
+.marker[data-kind="river"], .listDot[data-kind="river"] { --k: #5aa0dc; }
+
+.label {
+  padding: 4px 7px;
+  background: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease-out);
+}
+
+.markerWrap[data-pin] .label {
+  margin-top: 4px;
+}
+
+.markerWrap[data-hover] .label,
+.markerWrap[data-active] .label,
+.marker:focus-visible .label {
+  opacity: 1;
+  transform: none;
+}
+
+/* On wide screens every pin carries its name. */
+@media (min-width: 1440px) {
+  .markerWrap[data-on][data-pin]:not([data-crowded]) .label {
+    opacity: 1;
+    transform: none;
+  }
+
+  .markers[data-hovering] .markerWrap[data-on][data-pin]:not([data-hover]):not([data-active]) .label {
+    opacity: 0.6;
+  }
+}
+
+.routeKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: calc(var(--u) * 12);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.routeKey span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.routeKey i {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------- panel */
+.panel {
+  position: sticky;
+  top: calc(var(--u) * 100);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 24);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 9px 13px;
+  border: 1px solid rgba(23, 22, 22, 0.22);
+  font-family: var(--font-heading);
+  font-size: max(11px, calc(var(--u) * 12));
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.chipRoute[aria-pressed="true"] {
+  background: var(--red-deep);
+  border-color: var(--red-deep);
+}
+
+.card {
+  position: relative;
+  min-height: calc(var(--u) * 560);
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(23, 22, 22, 0.08);
+}
+
+.cardInner {
+  animation: cardIn 0.6s var(--ease-out);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #1b2233;
+  overflow: hidden;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.body {
+  padding: calc(var(--u) * 26) calc(var(--u) * 30) calc(var(--u) * 30);
+}
+
+.kind {
+  display: flex;
+  align-items: baseline;
+  gap: 1em;
+  font-family: var(--font-heading);
+  font-size: max(11px, calc(var(--u) * 12));
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+
+.gem {
+  color: var(--ink);
+  opacity: 0.5;
+}
+
+.alt {
+  margin-left: auto;
+  color: var(--ink);
+  opacity: 0.5;
+}
+
+.name {
+  margin-top: 0.5em;
+  font-family: var(--font-heading);
+  font-size: max(24px, calc(var(--u) * 32));
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  margin-top: 0.6em;
+  font-size: max(14px, calc(var(--u) * 16));
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--red-deep);
+}
+
+.desc {
+  margin-top: 1em;
+  font-size: max(14px, calc(var(--u) * 15));
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0.78;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: calc(var(--u) * 24) 0 0;
+  padding-top: calc(var(--u) * 18);
+  border-top: 1px solid rgba(23, 22, 22, 0.12);
+}
+
+.facts dt {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.facts dd {
+  margin: 6px 0 0;
+  font-size: max(13px, calc(var(--u) * 14));
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.close {
+  margin-top: calc(var(--u) * 24);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+.close:hover {
+  opacity: 1;
+}
+
+.empty {
+  padding: calc(var(--u) * 26) calc(var(--u) * 30);
+}
+
+.emptyTitle {
+  font-family: var(--font-heading);
+  font-size: max(11px, calc(var(--u) * 12));
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.list {
+  margin-top: 10px;
+  columns: 2;
+  column-gap: 20px;
+}
+
+.list li {
+  break-inside: avoid;
+}
+
+.list button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 0;
+  text-align: left;
+  font-size: max(13px, calc(var(--u) * 15));
+  font-weight: 600;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.list li[data-hover] button {
+  transform: translateX(5px);
+  color: var(--red-deep);
+}
+
+.listDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--k);
+}
+
+.listKind {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .atlas {
+    padding: 96px 0 88px;
+  }
+
+  .stage {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .map {
+    max-height: none;
+  }
+
+  .panel {
+    position: static;
+    gap: 16px;
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .body,
+  .empty {
+    padding: 18px 18px 22px;
+  }
+
+  .list {
+    columns: 1;
+  }
+}
