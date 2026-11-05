@@ -3,12 +3,13 @@ import { site } from "@/data/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: site.url,
+    ...(["", "/ne"] as const).map((path) => ({
+      url: `${site.url}${path}`,
       lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+      changeFrequency: "weekly" as const,
+      priority: path ? 0.9 : 1,
+      alternates: { languages: { en: site.url, ne: `${site.url}/ne` } },
+    })),
     {
       url: `${site.url}/visit-gorkha`,
       lastModified: new Date(),

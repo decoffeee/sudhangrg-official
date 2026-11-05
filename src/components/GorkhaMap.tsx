@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { manifesto, projectKinds, projectStatuses, type ManifestoProject } from "@/data/content";
+import type { ManifestoProject } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import type { GorkhaScene } from "./gorkha/scene";
 import { snapPoints } from "./motion/snap";
 import { loaderState } from "./motion/loader-state";
@@ -14,7 +15,6 @@ import s from "./GorkhaMap.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const DESKTOP = "(min-width: 1024px)";
-const projects: ManifestoProject[] = manifesto.projects;
 
 /**
  * The live Gorkha manifesto: a 3D map of the district with a diorama on each
@@ -24,7 +24,9 @@ const projects: ManifestoProject[] = manifesto.projects;
  * never sits half-built under the reader's scroll. The 2D map is only shown
  * without JavaScript or WebGL.
  */
-export default function GorkhaMap() {
+export default function GorkhaMap({ lang = "en" }: { lang?: Lang }) {
+  const { manifesto, projectKinds, projectStatuses, ui } = getContent(lang);
+  const projects: ManifestoProject[] = manifesto.projects;
   const stage = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -150,7 +152,7 @@ export default function GorkhaMap() {
       <div ref={host} className={s.host} />
       <p className={s.loading} aria-hidden="true">
         <span />
-        Loading map
+        {ui.map.loading}
       </p>
       <div className={s.veil} aria-hidden="true" />
 
@@ -194,7 +196,7 @@ export default function GorkhaMap() {
                 <span className={s.projectKind}>{projectKinds[p.kind]}</span>
                 <span className="sr-only">
                   , {projectStatuses[p.status]}
-                  {p.progress !== undefined && `, ${p.progress}% complete`}. {p.place}. {p.note} {p.by}. Source:{" "}
+                  {p.progress !== undefined && `, ${ui.map.complete(p.progress)}`}. {p.place}. {p.note} {p.by}. {ui.map.source}:{" "}
                   {p.source.name}, {p.asOf}.
                 </span>
               </button>
@@ -207,29 +209,29 @@ export default function GorkhaMap() {
         </p>
       </div>
 
-      <div className={s.controls} role="group" aria-label="Map view" hidden={state !== "ready"}>
-        <button type="button" aria-label="Zoom in" disabled={zoom.zoom <= zoom.zoomMin} onClick={() => scene.current?.zoomBy(0.75)}>
+      <div className={s.controls} role="group" aria-label={ui.map.view} hidden={state !== "ready"}>
+        <button type="button" aria-label={ui.map.zoomIn} disabled={zoom.zoom <= zoom.zoomMin} onClick={() => scene.current?.zoomBy(0.75)}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 3v10M3 8h10" />
           </svg>
         </button>
-        <button type="button" aria-label="Zoom out" disabled={zoom.zoom >= zoom.zoomMax} onClick={() => scene.current?.zoomBy(1 / 0.75)}>
+        <button type="button" aria-label={ui.map.zoomOut} disabled={zoom.zoom >= zoom.zoomMax} onClick={() => scene.current?.zoomBy(1 / 0.75)}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M3 8h10" />
           </svg>
         </button>
-        <button type="button" aria-label="Turn left" onClick={() => scene.current?.turnBy(-0.4)}>
+        <button type="button" aria-label={ui.map.left} onClick={() => scene.current?.turnBy(-0.4)}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M5.5 3.5H3v-2.5M3.2 3.6A6 6 0 1 1 2 8" />
           </svg>
         </button>
-        <button type="button" aria-label="Turn right" onClick={() => scene.current?.turnBy(0.4)}>
+        <button type="button" aria-label={ui.map.right} onClick={() => scene.current?.turnBy(0.4)}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M10.5 3.5H13v-2.5M12.8 3.6A6 6 0 1 0 14 8" />
           </svg>
         </button>
         <button type="button" className={s.reset} onClick={() => scene.current?.reset()}>
-          Reset
+          {ui.map.reset}
         </button>
       </div>
 
@@ -267,7 +269,7 @@ export default function GorkhaMap() {
                     <span style={{ transform: `scaleX(${project.progress / 100})` }} />
                   </div>
                   <p className={s.meta}>
-                    <span>{project.progress}% complete</span>
+                    <span>{ui.map.complete(project.progress)}</span>
                   </p>
                 </>
               )}
@@ -275,10 +277,10 @@ export default function GorkhaMap() {
               <p className={s.credit}>
                 <span>{project.by}</span>
                 <span>
-                  {project.source.name === project.by ? "Reported" : project.source.name} · {project.asOf}
+                  {project.source.name === project.by ? ui.map.reported : project.source.name} · {project.asOf}
                 </span>
               </p>
-              {focused === project.id && <p className={s.close}>ESC TO CLOSE</p>}
+              {focused === project.id && <p className={s.close}>{ui.map.close}</p>}
             </div>
           )}
         </div>

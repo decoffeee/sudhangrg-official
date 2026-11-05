@@ -1,9 +1,10 @@
 import Card from "./Card";
 import Track from "./Track";
-import { news } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import s from "./News.module.css";
 
-export default function News() {
+export default function News({ lang = "en" }: { lang?: Lang }) {
+  const { news, ui } = getContent(lang);
   return (
     <section id="news" className={s.news} aria-labelledby="news-heading">
       <p className={s.eyebrow} data-reveal="lines">
@@ -18,7 +19,7 @@ export default function News() {
       </h2>
 
       {/* Starts mid-rail so the red archive card peeks in from the left, as designed. */}
-      <Track className={s.track} label="News and updates" initialOffset={359}>
+      <Track className={s.track} label={ui.newsTrack} initialOffset={359}>
         {news.cards.map((card, i) => (
           <Card key={card.id} card={card} theme="light" offset={i % 2 === 0} />
         ))}

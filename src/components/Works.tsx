@@ -2,10 +2,11 @@ import Image from "next/image";
 import Card from "./Card";
 import GorkhaMap from "./GorkhaMap";
 import Track from "./Track";
-import { works } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import s from "./Works.module.css";
 
-export default function Works() {
+export default function Works({ lang = "en" }: { lang?: Lang }) {
+  const { works, ui } = getContent(lang);
   return (
     <section id="journey" className={s.works} aria-labelledby="works-heading">
       <div className={s.intro}>
@@ -22,14 +23,14 @@ export default function Works() {
           {works.heading}
         </h2>
 
-        <Track className={s.track} label="Ongoing works" snap>
+        <Track className={s.track} label={ui.worksTrack} snap>
           {works.cards.map((card, i) => (
             <Card key={card.id} card={card} theme="dark" offset={i % 2 === 1} />
           ))}
         </Track>
       </div>
 
-      <GorkhaMap />
+      <GorkhaMap lang={lang} />
     </section>
   );
 }

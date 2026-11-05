@@ -1,4 +1,4 @@
-import { footer, hero } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import s from "./Footer.module.css";
 
 type Props = {
@@ -6,17 +6,19 @@ type Props = {
   base?: string;
   /** Where "Back to top" goes on this page. */
   top?: string;
+  lang?: Lang;
 };
 
-export default function Footer({ base = "", top = "#home" }: Props) {
+export default function Footer({ base = "", top = "#home", lang = "en" }: Props) {
+  const { footer, hero, ui } = getContent(lang);
   const href = (h: string) => (h.startsWith("#") ? base + h : h);
   return (
     <footer className={s.footer}>
       <div className={s.top}>
         <p className={s.brand}>
-          <span>Sudhan Gurung</span>
+          <span>{ui.brand}</span>
           <span aria-hidden="true">/</span>
-          <span className={s.accent}>Official Portfolio</span>
+          <span className={s.accent}>{ui.accent}</span>
         </p>
         <nav aria-label="Footer">
           <ul>
@@ -43,7 +45,7 @@ export default function Footer({ base = "", top = "#home" }: Props) {
 
         <div className={s.cols}>
           <div data-reveal="fade">
-            <h3>Office</h3>
+            <h3>{ui.office}</h3>
             <p>
               {footer.office[0]}
               <br />
@@ -53,18 +55,18 @@ export default function Footer({ base = "", top = "#home" }: Props) {
             </p>
           </div>
           <div data-reveal="fade" data-reveal-delay="0.1">
-            <h3>Constituency</h3>
+            <h3>{ui.constituency}</h3>
             <p>
               {footer.constituency[0]}
               <br />
               {footer.constituency[1]}
             </p>
             <p>
-              <a href={href("#contact")}>Write to the office →</a>
+              <a href={href("#contact")}>{ui.write}</a>
             </p>
           </div>
           <div data-reveal="fade" data-reveal-delay="0.2">
-            <h3>Follow</h3>
+            <h3>{ui.follow}</h3>
             <ul>
               {footer.social.map((l) => (
                 <li key={l.label}>
@@ -79,7 +81,7 @@ export default function Footer({ base = "", top = "#home" }: Props) {
       </div>
 
       <div className={s.giant} aria-hidden="true">
-        <span className={s.sudhan} data-reveal="chars">
+        <span className={s.sudhan} data-reveal={lang === "ne" ? "fade" : "chars"}>
           {hero.first}
         </span>
         <span className={s.gurung} data-reveal="fade" data-reveal-delay="0.6">
@@ -89,7 +91,7 @@ export default function Footer({ base = "", top = "#home" }: Props) {
 
       <div className={s.bottom}>
         <p>{footer.copyright}</p>
-        <a href={top}>Back to top ↑</a>
+        <a href={top}>{ui.backTop}</a>
       </div>
     </footer>
   );

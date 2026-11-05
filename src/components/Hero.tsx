@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Brush from "./Brush";
-import { hero } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import s from "./Hero.module.css";
 
-export default function Hero() {
+export default function Hero({ lang = "en" }: { lang?: Lang }) {
+  const { hero, ui } = getContent(lang);
   return (
-    <section id="home" className={s.hero} data-hero aria-label="Introduction">
+    <section id="home" className={s.hero} data-hero aria-label={ui.intro}>
       <div className={`${s.layer} ${s.back}`}>
         <div className={s.inner} data-hero-back data-intro>
           <Image src="/images/hero-back.webp" alt="" fill priority sizes="100vw" className={s.backImg} />

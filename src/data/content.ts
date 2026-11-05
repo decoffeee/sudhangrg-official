@@ -366,3 +366,40 @@ export const footer = {
   links: [...nav, { label: "News", href: "#news" }, { label: "Contact", href: "#contact" }],
   copyright: `© ${new Date().getFullYear()} Sudhan Gurung. All rights reserved.`,
 };
+
+/** Interface strings that sit in components rather than in a section's copy. */
+export const ui = {
+  brand: "Sudhan Gurung",
+  accent: "Official Portfolio",
+  center: "Portfolio",
+  menuFoot: ["Home Minister · Nepal", "Member of Parliament · Gorkha"] as [string, string],
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  intro: "Introduction",
+  worksTrack: "Ongoing works",
+  newsTrack: "News and updates",
+  office: "Office",
+  constituency: "Constituency",
+  follow: "Follow",
+  write: "Write to the office →",
+  backTop: "Back to top ↑",
+  loader: {
+    label: "Sound",
+    portfolio: "Portfolio",
+    start: "Start with the full sound experience",
+    skip: "Continue without",
+  },
+  map: {
+    loading: "Loading map",
+    view: "Map view",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    left: "Turn left",
+    right: "Turn right",
+    reset: "Reset",
+    complete: (n: number) => `${n}% complete`,
+    source: "Source",
+    reported: "Reported",
+    close: "ESC TO CLOSE",
+  },
+};

@@ -1,10 +1,11 @@
 import Brush from "./Brush";
 import ContactForm from "./ContactForm";
 import ParallaxPair from "./ParallaxPair";
-import { contact } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import s from "./Contact.module.css";
 
-export default function Contact() {
+export default function Contact({ lang = "en" }: { lang?: Lang }) {
+  const { contact } = getContent(lang);
   return (
     <section id="contact" className={s.contact} aria-labelledby="contact-heading">
       <ParallaxPair
@@ -24,7 +25,7 @@ export default function Contact() {
         <h2 id="contact-heading" className={s.heading} data-reveal="words">
           {contact.heading}
         </h2>
-        <ContactForm />
+        <ContactForm lang={lang} />
       </div>
     </section>
   );

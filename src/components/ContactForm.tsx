@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { contact } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import s from "./Contact.module.css";
 
-export default function ContactForm() {
+export default function ContactForm({ lang = "en" }: { lang?: Lang }) {
+  const { contact } = getContent(lang);
   const [sent, setSent] = useState(false);
 
   // TODO: post to a mail/CRM endpoint. For now the submission is acknowledged client-side.

@@ -8,9 +8,13 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
 import Loader from "@/components/motion/Loader";
-import { site } from "@/data/content";
+import { getContent, homePath, type Lang } from "@/data/i18n";
 
-const jsonLd = {
+/** The home page in either language; app/(en)/page.tsx and app/(ne)/ne/page.tsx render it. */
+const jsonLd = (lang: Lang) => {
+  const { site } = getContent(lang);
+  const url = `${site.url}${homePath[lang] === "/" ? "" : homePath[lang]}`;
+  return {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -38,37 +42,39 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
       url: site.url,
-      name: `${site.name} — Official Portfolio`,
-      inLanguage: "en",
+      name: `${site.name} — ${getContent(lang).ui.accent}`,
+      inLanguage: ["en", "ne"],
       about: { "@id": `${site.url}/#person` },
     },
     {
       "@type": "ProfilePage",
-      "@id": `${site.url}/#page`,
-      url: site.url,
+      "@id": `${url}/#page`,
+      url,
+      inLanguage: lang,
       name: site.title,
       description: site.description,
       isPartOf: { "@id": `${site.url}/#website` },
       mainEntity: { "@id": `${site.url}/#person` },
     },
   ],
+  };
 };
 
-export default function HomePage() {
+export default function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Loader />
-      <Header />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(lang)) }} />
+      <Loader lang={lang} />
+      <Header lang={lang} switcher />
       <main id="main">
-        <Hero />
-        <Martyrs />
-        <About />
-        <Works />
-        <News />
-        <Contact />
+        <Hero lang={lang} />
+        <Martyrs lang={lang} />
+        <About lang={lang} />
+        <Works lang={lang} />
+        <News lang={lang} />
+        <Contact lang={lang} />
       </main>
-      <Footer />
+      <Footer lang={lang} />
       <PageMotion />
     </>
   );

@@ -17,6 +17,26 @@
 
   --gutter: calc(var(--u) * 64);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Devanagari for the language switcher's "ने" on the English page. */
+  --font-deva-ui: var(--font-deva), sans-serif;
+}
+
+/* ------------------------------------------------------------- Nepali */
+/* Each stack keeps its Latin face first (numbers, "ESC", source names) and
+   falls through to Noto Sans Devanagari for Nepali glyphs. */
+html:lang(ne) {
+  --font-display: var(--font-anton), var(--font-deva), Impact, sans-serif;
+  --font-heading: var(--font-archivo-black), var(--font-deva), "Arial Black", sans-serif;
+  --font-body: var(--font-archivo), var(--font-deva), Arial, sans-serif;
+  --font-nav: "Stack Sans Headline", var(--font-archivo), var(--font-deva), Arial, sans-serif;
+  --font-quote: "Stack Sans Text", var(--font-archivo), var(--font-deva), Arial, sans-serif;
+}
+
+/* The design's tight negative tracking (down to -0.09em) runs Devanagari's
+   headstrokes and vowel signs into each other; Nepali is set untracked. */
+html:lang(ne) body * {
+  letter-spacing: normal !important;
 }
 
 @media (max-width: 1023px) {

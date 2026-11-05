@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { hero } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import { loaderState } from "./loader-state";
 import s from "./Loader.module.css";
 
@@ -53,7 +53,8 @@ function heroAssetsReady() {
  * that lets the track play. Server-rendered so it covers the page from the
  * first paint.
  */
-export default function Loader() {
+export default function Loader({ lang = "en" }: { lang?: Lang }) {
+  const { hero, ui } = getContent(lang);
   const root = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLDivElement>(null);
@@ -155,7 +156,7 @@ export default function Loader() {
   }, []);
 
   return (
-    <div ref={root} className={s.loader} role="dialog" aria-label="Sound">
+    <div ref={root} className={s.loader} role="dialog" aria-label={ui.loader.label}>
       <div ref={inner} className={s.inner}>
         {/* Same geometry as the hero's front layer: the hero's cut-out takes
             over in place when the overlay dissolves. */}
@@ -170,11 +171,11 @@ export default function Loader() {
           {/* One line: name, then the count. At 100 the start card takes
               over the line in place. */}
           <p ref={line} className={s.line}>
-            <span className={s.name}>Sudhan Gurung</span>
+            <span className={s.name}>{ui.brand}</span>
             <span className={s.dim} aria-hidden="true">
               /
             </span>
-            <span className={s.dim}>Portfolio</span>
+            <span className={s.dim}>{ui.loader.portfolio}</span>
             <span className={s.dim} aria-hidden="true">
               /
             </span>
@@ -191,11 +192,11 @@ export default function Loader() {
                 <span />
                 <span />
               </span>
-              Start with the full sound experience
+              {ui.loader.start}
               <ArrowRight className={s.arrow} size={14} weight="bold" aria-hidden="true" />
             </button>
             <button type="button" className={s.choice} onClick={() => choose.current(false)}>
-              Continue without
+              {ui.loader.skip}
             </button>
           </div>
         </div>

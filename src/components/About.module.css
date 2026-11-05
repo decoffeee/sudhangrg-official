@@ -168,3 +168,8 @@
     top: 34%;
   }
 }
+
+/* Devanagari needs room above and below for vowel signs. */
+:global(html:lang(ne)) .copy {
+  line-height: 1.6;
+}

@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { martyrs } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import s from "./Martyrs.module.css";
 
-export default function Martyrs() {
+export default function Martyrs({ lang = "en" }: { lang?: Lang }) {
+  const { martyrs } = getContent(lang);
   return (
     <section className={s.martyrs} aria-labelledby="martyrs-heading" data-parallax-root>
       {/* The faces sit far behind the words: light, and lagging the page. */}

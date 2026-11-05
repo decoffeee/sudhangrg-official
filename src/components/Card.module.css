@@ -157,3 +157,9 @@
     font-size: 20px;
   }
 }
+
+/* Devanagari needs room above and below for vowel signs. */
+:global(html:lang(ne)) .desc,
+:global(html:lang(ne)) .quote {
+  line-height: 1.5;
+}

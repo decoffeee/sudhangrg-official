@@ -249,3 +249,16 @@
     letter-spacing: -0.08em;
   }
 }
+
+/* Nepali: Noto Devanagari's tall line box would push the name down the
+   frame, and at Anton's weight it reads thin; set it solid and tight. */
+:global(html:lang(ne)) .sudhan {
+  top: calc(var(--u) * 10);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+:global(html:lang(ne)) .role {
+  font-weight: 800;
+  line-height: 1.1;
+}

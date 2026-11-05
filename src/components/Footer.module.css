@@ -209,3 +209,19 @@
     font-size: 12px;
   }
 }
+
+/* Nepali: see Hero.module.css. The box grows so the hanging "ू" fits. */
+:global(html:lang(ne)) .giant {
+  height: calc(var(--u) * 820);
+}
+
+:global(html:lang(ne)) .sudhan {
+  top: calc(var(--u) * 20);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+:global(html:lang(ne)) .role {
+  font-weight: 800;
+  line-height: 1.1;
+}

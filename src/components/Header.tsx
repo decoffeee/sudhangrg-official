@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { nav } from "@/data/content";
+import { getContent, homePath, langNames, type Lang } from "@/data/i18n";
 import s from "./Header.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,16 +23,17 @@ type Props = {
   foot?: [string, string];
   /** Plays the home page's entrance (elements start hidden). */
   intro?: boolean;
+  /** Language of the page; picks the default copy. */
+  lang?: Lang;
+  /** Shows the EN / नेपाली switcher (home page only). */
+  switcher?: boolean;
 };
 
-export default function Header({
-  items = nav,
-  home = "#home",
-  accent = "Official Portfolio",
-  center = "Portfolio",
-  foot = ["Home Minister · Nepal", "Member of Parliament · Gorkha"],
-  intro = true,
-}: Props) {
+const LANGS: Lang[] = ["en", "ne"];
+
+export default function Header({ lang = "en", switcher = false, intro = true, home = "#home", ...props }: Props) {
+  const t = getContent(lang);
+  const { items = t.nav, accent = t.ui.accent, center = t.ui.center, foot = t.ui.menuFoot } = props;
   const ref = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(items[0]?.href ?? "");
@@ -84,8 +85,8 @@ export default function Header({
   return (
     <header ref={ref} className={`${s.header} ${open ? s.open : ""}`}>
       <div className={s.inner}>
-        <a href={home} className={s.brand} {...introAttrs} aria-label={`Sudhan Gurung — ${accent}`}>
-          <span>Sudhan Gurung</span>
+        <a href={home} className={s.brand} {...introAttrs} aria-label={`${t.ui.brand} — ${accent}`}>
+          <span>{t.ui.brand}</span>
           <span className={s.slash} aria-hidden="true">
             /
           </span>
@@ -105,6 +106,24 @@ export default function Header({
             ))}
           </ul>
         </nav>
+        {switcher && (
+          // Plain links: each language is its own server-rendered page.
+          <ul className={s.langs} aria-label={lang === "ne" ? "भाषा" : "Language"} {...introAttrs}>
+            {LANGS.map((l) => (
+              <li key={l}>
+                <a
+                  href={homePath[l]}
+                  hrefLang={l}
+                  lang={l}
+                  aria-current={l === lang ? "true" : undefined}
+                  aria-label={langNames[l].long}
+                >
+                  {langNames[l].short}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <button
           type="button"
           className={s.burger}
@@ -115,7 +134,7 @@ export default function Header({
         >
           <span aria-hidden="true" />
           <span aria-hidden="true" />
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          <span className="sr-only">{open ? t.ui.closeMenu : t.ui.openMenu}</span>
         </button>
       </div>
       <div id="mobile-menu" className={`${s.menu} ${open ? s.menuOpen : ""}`} aria-hidden={!open}>

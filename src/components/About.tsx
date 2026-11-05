@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Brush from "./Brush";
 import ParallaxPair from "./ParallaxPair";
-import { about } from "@/data/content";
+import { getContent, type Lang } from "@/data/i18n";
 import s from "./About.module.css";
 
-export default function About() {
+export default function About({ lang = "en" }: { lang?: Lang }) {
+  const { about } = getContent(lang);
   return (
     <section id="about" className={s.about} aria-labelledby="about-heading" data-parallax-root>
       {/* The range sits far behind both halves: light, and lagging the page. */}
