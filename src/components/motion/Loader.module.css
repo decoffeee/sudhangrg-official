@@ -24,9 +24,14 @@ html:not(:global(.js)) .loader {
   display: none;
 }
 
+/* `.inner`, `.figure` and `.photo` start hidden here, not from script: the
+   markup is server-rendered, so a script-set start would flash the finished
+   frame first. Loader.tsx fades each one in. */
 .inner {
   position: absolute;
   inset: 0;
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* Legibility over the figures comes from text shadows (static, painted
@@ -41,11 +46,16 @@ html:not(:global(.js)) .loader {
   top: calc(var(--u) * -172);
   width: calc(var(--u) * 1819);
   height: calc(var(--u) * 1382);
+  opacity: 0;
+  visibility: hidden;
 }
 
 .photo {
   position: absolute;
   inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
 }
 
 .img {

@@ -36,9 +36,9 @@ function startMusic() {
     .catch(() => {});
 }
 
-/** Resolves once the hero's images are decoded, or after ASSET_WAIT. */
-function heroAssetsReady() {
-  const imgs = Array.from(document.querySelectorAll<HTMLImageElement>("[data-hero] img"));
+/** Resolves once every image under `scope` is decoded, or after ASSET_WAIT. */
+function imagesReady(scope: ParentNode, selector: string) {
+  const imgs = Array.from(scope.querySelectorAll<HTMLImageElement>(selector));
   const decoded = Promise.all(imgs.map((img) => img.decode().catch(() => undefined)));
   return Promise.race([decoded, new Promise((r) => setTimeout(r, ASSET_WAIT))]);
 }
@@ -57,6 +57,7 @@ export default function Loader({ lang = "en" }: { lang?: Lang }) {
   const { hero, ui } = getContent(lang);
   const root = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
+  const figure = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLParagraphElement>(null);
   const count = useRef<HTMLSpanElement>(null);
@@ -87,11 +88,16 @@ export default function Loader({ lang = "en" }: { lang?: Lang }) {
     let dead = false;
     let exit: gsap.core.Timeline | undefined;
     const counter = { n: 0 };
-    const intro = gsap.timeline();
+    // Everything starts hidden in the stylesheet (see Loader.module.css), so
+    // the server-rendered markup never shows a frame that the timeline then
+    // snaps back to zero. The line fades in at once; the figure waits until
+    // its image is decoded, so it never pops in halfway through a fade.
+    const lineIn = gsap.to(inner.current, { autoAlpha: 1, duration: 0.5 });
+    const intro = gsap.timeline({ paused: true });
     intro
-      .from(inner.current, { autoAlpha: 0, duration: 0.5 }, 0)
+      .to(figure.current, { autoAlpha: 1, duration: 0.5 }, 0)
       // Silhouette → photo, in step with the counter.
-      .fromTo(photo.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: DURATION, ease: "power2.inOut" }, 0)
+      .to(photo.current, { autoAlpha: 1, duration: DURATION, ease: "power2.inOut" }, 0)
       .to(
         counter,
         {
@@ -106,6 +112,9 @@ export default function Loader({ lang = "en" }: { lang?: Lang }) {
         0,
       );
     const introDone = new Promise<void>((resolve) => intro.eventCallback("onComplete", resolve));
+    imagesReady(el, "img").then(() => {
+      if (!dead) intro.play();
+    });
 
     let asked = false;
     let chosen = false;
@@ -130,7 +139,7 @@ export default function Loader({ lang = "en" }: { lang?: Lang }) {
         .to(el, { autoAlpha: 0, duration: FADE, ease: "power2.inOut" }, 0.2);
     };
 
-    Promise.all([introDone, heroAssetsReady()]).then(() => {
+    Promise.all([introDone, imagesReady(document, "[data-hero] img")]).then(() => {
       if (dead) return;
       count.current!.textContent = "100";
       asked = true;
@@ -150,6 +159,7 @@ export default function Loader({ lang = "en" }: { lang?: Lang }) {
 
     return () => {
       dead = true;
+      lineIn.kill();
       intro.kill();
       exit?.kill();
     };
@@ -160,7 +170,7 @@ export default function Loader({ lang = "en" }: { lang?: Lang }) {
       <div ref={inner} className={s.inner}>
         {/* Same geometry as the hero's front layer: the hero's cut-out takes
             over in place when the overlay dissolves. */}
-        <div className={s.figure} aria-hidden="true">
+        <div ref={figure} className={s.figure} aria-hidden="true">
           <Image src={hero.front} alt="" fill priority sizes="110vw" className={`${s.img} ${s.silhouette}`} />
           <div ref={photo} className={s.photo}>
             <Image src={hero.front} alt={hero.imageAlt} fill priority sizes="110vw" className={s.img} />
